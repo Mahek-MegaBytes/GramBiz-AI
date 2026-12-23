@@ -1,0 +1,542 @@
+@import "tailwindcss";
+
+/* Bind Tailwind v4 dark: utilities to the app's data-theme attribute (not OS preference) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* =========================================
+   GRAMBIZ AI — EARTHY RURAL FINTECH SYSTEM
+   Warm Ivory:   #F7F6F0 (primary light bg)
+   Forest Green: #285943 (brand & primary CTAs)
+   Sage Green:   #8FAF91 (secondary & positive)
+   Sand:         #E9E3D5 (cards & subtle bands)
+   Terracotta:   #C87952 (limited warm accents)
+   Charcoal:     #25312B (headings & body text)
+   DEFAULT: Light theme
+========================================= */
+
+@theme {
+  --color-forest-900: #1b3d2e;
+  --color-forest-800: #214a38;
+  --color-forest-700: #285943;
+  --color-sage-500: #8faf91;
+  --color-sage-300: #c3d5c4;
+  --color-sand-100: #f3efe6;
+  --color-sand-200: #e9e3d5;
+  --color-ivory: #f7f6f0;
+  --color-terracotta: #c87952;
+  --color-charcoal: #25312b;
+
+  --color-primary: #285943;
+  --color-dashboard: #f7f6f0;
+  --color-sidebar: #fcfbf7;
+
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
+}
+
+/* =========================================
+   LIGHT THEME — DEFAULT (WARM & SPACIOUS)
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Earthy bright backgrounds & surfaces */
+  --app-bg: #f7f6f0;
+  --sidebar-bg: #fcfbf7;
+  --sidebar-text: #25312b;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-secondary: #efeae0;
+  --surface-hover: #e5dfd0;
+
+  /* Typography */
+  --text-primary: #25312b;
+  --text-secondary: #4c5a52;
+  --text-muted: #6f7c74;
+
+  /* Soft organic borders */
+  --border: #dfd8c8;
+
+  /* Primary Action — Forest Green */
+  --accent: #285943;
+  --accent-hover: #1f4735;
+  --accent-soft: #e6eee7;
+
+  /* Primary Brand — Forest Green */
+  --primary: #285943;
+  --primary-soft: #ebe6d9;
+
+  /* Secondary / Positive — Sage Green */
+  --sage: #8faf91;
+  --sage-soft: #eaf1ea;
+
+  /* Limited Warm Highlight — Terracotta */
+  --brand-accent: #c87952;
+  --brand-accent-soft: #f7ece5;
+
+  /* Status colors */
+  --success: #285943;
+  --warning: #b87439;
+  --danger: #b44d42;
+
+  /* Soft minimal shadows */
+  --shadow-card: 0 2px 14px rgba(37, 49, 43, 0.045);
+  --shadow-floating: 0 14px 36px rgba(37, 49, 43, 0.11);
+  --radius-card: 22px;
+}
+
+:root[data-palette="navy"]:not([data-theme="dark"]) {
+  --app-bg: #f7f6f0;
+  --sidebar-bg: #fcfbf7;
+  --sidebar-text: #25312b;
+
+  --surface: #ffffff;
+  --surface-secondary: #efeae0;
+  --surface-hover: #e5dfd0;
+
+  --text-primary: #25312b;
+  --text-secondary: #4c5a52;
+  --text-muted: #6f7c74;
+
+  --border: #dfd8c8;
+
+  --accent: #285943;
+  --accent-hover: #1f4735;
+  --accent-soft: #e6eee7;
+
+  --primary: #285943;
+  --primary-soft: #ebe6d9;
+
+  --sage: #8faf91;
+  --sage-soft: #eaf1ea;
+
+  --brand-accent: #c87952;
+  --brand-accent-soft: #f7ece5;
+
+  --shadow-card: 0 2px 14px rgba(37, 49, 43, 0.045);
+  --shadow-floating: 0 14px 36px rgba(37, 49, 43, 0.11);
+}
+
+/* =========================================
+   DARK THEME — OPTIONAL DEEP FOREST
+========================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #141c18;
+  --sidebar-bg: #101714;
+  --sidebar-text: #efeae0;
+
+  --surface: #1b2621;
+  --surface-secondary: #23312a;
+  --surface-hover: #2c3d35;
+
+  --text-primary: #f4f1ea;
+  --text-secondary: #cfd7cf;
+  --text-muted: #98a69c;
+
+  --border: #314239;
+
+  /* Forest & Sage lifted gently for dark contrast */
+  --accent: #5d9478;
+  --accent-hover: #71a98c;
+  --accent-soft: #22382d;
+
+  --primary: #e9e3d5;
+  --primary-soft: #27352e;
+
+  --sage: #8faf91;
+  --sage-soft: #213428;
+
+  --brand-accent: #d48c67;
+  --brand-accent-soft: #382820;
+
+  --success: #8faf91;
+  --warning: #d8a263;
+  --danger: #d97a70;
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.25);
+  --shadow-floating: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--app-bg);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--sage-soft);
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   REUSABLE DESIGN CLASSES
+========================================= */
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+.app-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.app-surface-secondary {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+}
+
+.app-text-primary {
+  color: var(--text-primary);
+}
+
+.app-text-secondary {
+  color: var(--text-secondary);
+}
+
+.app-text-muted {
+  color: var(--text-muted);
+}
+
+.app-border {
+  border-color: var(--border);
+}
+
+.app-accent {
+  color: var(--accent);
+}
+
+.app-accent-bg {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.app-accent-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app-primary {
+  color: var(--primary);
+}
+
+.app-primary-soft {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.app-sage {
+  color: var(--sage);
+}
+
+.app-sage-soft {
+  background: var(--sage-soft);
+  color: var(--success);
+}
+
+.app-brand-accent {
+  color: var(--brand-accent);
+}
+
+.app-brand-accent-soft {
+  background: var(--brand-accent-soft);
+  color: var(--brand-accent);
+}
+
+/* =========================================
+   GLOBAL THEME TRANSITIONS
+========================================= */
+
+.app-shell,
+.app-surface,
+.app-surface-secondary,
+.app-nav-active,
+.app-button-primary,
+.app-button-secondary,
+.app-input {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.app-text-primary,
+.app-text-secondary,
+.app-text-muted,
+.app-border,
+.app-accent,
+.app-primary,
+.app-accent-soft,
+.app-primary-soft {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+/* =========================================
+   INTERACTIVE ELEMENTS
+========================================= */
+
+.app-button-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 160ms ease;
+}
+
+.app-button-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.app-button-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.app-button-secondary:hover {
+  background: var(--surface-secondary);
+}
+
+.app-nav-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.app-input {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.app-input::placeholder {
+  color: var(--text-muted);
+}
+
+.app-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b7b1a1 transparent;
+}
+
+:root[data-theme="dark"] * {
+  scrollbar-color: #3f5247 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7b1a1;
+  border-radius: 20px;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3f5247;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 320ms ease-out both;
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   OPTIONAL 3D PAPER INTRO
+========================================= */
+
+.landing-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #141c18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  gap: 32px;
+}
+
+.paper-container {
+  width: min(90vw, 1100px);
+  height: min(65vh, 650px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paper-container canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* =========================================
+   MULTILINGUAL INDIC SCRIPT SAFETY
+========================================= */
+
+:root[data-locale="hi"] body,
+:root[data-locale="gu"] body {
+  line-height: 1.66;
+}
+
+.i18n-wrap {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* =========================================
+   PRINT / SAVE AS PDF — FEASIBILITY REPORT
+========================================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  aside,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .md\:ml-\[280px\] {
+    margin-left: 0 !important;
+  }
+
+  .print-report {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
