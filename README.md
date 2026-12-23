@@ -182,19 +182,19 @@ Activate the environment on Windows:
 .venv\Scripts\activate
 
 
-Install dependencies:
+Installed dependencies:
 
 
 pip install -r requirements.txt
 
 
-Create your environment file:
+environment file:
 
-```bash
+
 copy .env.example .env
-```
 
-Configure the required API keys and application settings in `backend/.env`.
+
+Configured required API keys and application settings in `backend/.env`.
 
 ### 3. Start the Backend
 
